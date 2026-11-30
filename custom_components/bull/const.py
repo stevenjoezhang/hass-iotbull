@@ -63,14 +63,13 @@ SWITCH_PRODUCT_ID = {
     279,
     296,
 }
-THING_SERVICE_CHARGER_PRODUCT_ID = {193, 195}
+THING_SERVICE_CHARGER_PRODUCT_ID = {193, 195, 258}
 CHARGER_PRODUCT_ID = {
     74,
     75,
     141,
     196,
     199,
-    258,
     274,
     275,
     309,
@@ -272,10 +271,17 @@ SENSOR_MAPPING = {
             "unit": None,
             "class": None,
             "value_map": {
-                0: "未工作",
+                0: "待机",
+                1: "启动中",
                 2: "充电中",
-                8: "已插枪未激活",
-                9: "已插枪已激活",
+                3: "停止中",
+                4: "已完成",
+                5: "已暂停",
+                6: "故障",
+                7: "维护",
+                8: "待认证",
+                9: "预约中",
+                10: "降流充电中",
             },
         },
         "GunState": {
