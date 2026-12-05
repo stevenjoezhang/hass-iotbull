@@ -3,6 +3,7 @@
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.service import async_register_admin_service
 
 from .api import AuthenticationError, BullApi, CloudApiError, NetworkError
@@ -12,6 +13,8 @@ from .const import (
     SERVICE_RELOAD,
     SUPPORTED_PLATFORMS,
 )
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
