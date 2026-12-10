@@ -71,9 +71,16 @@
     "device_automation": {
         "trigger_type": {
             "work_state_idle": "Work state: standby",
+            "work_state_starting": "Work state: starting",
             "work_state_charging": "Work state: charging",
+            "work_state_stopping": "Work state: stopping",
+            "work_state_completed": "Work state: completed",
+            "work_state_paused": "Work state: paused",
+            "work_state_fault": "Work state: fault",
+            "work_state_maintenance": "Work state: maintenance",
             "work_state_gun_inserted_not_activated": "Work state: pending authentication",
             "work_state_gun_inserted_activated": "Work state: scheduled",
+            "work_state_reduced_current_charging": "Work state: charging with reduced current",
             "gun_state_unplugged": "Gun state: unplugged",
             "gun_state_plugged": "Gun state: plugged"
         }

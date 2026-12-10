@@ -31,16 +31,55 @@ TRIGGER_TYPES = {
         "DeviceState.WorkState": "待机",
         "WorkState": "待机",
     },
+    "work_state_starting": {
+        "DeviceWorkState.WorkState": "启动中",
+        "DeviceState.WorkState": "启动中",
+        "WorkState": "启动中",
+    },
     "work_state_charging": {
         "DeviceWorkState.WorkState": "充电中",
         "DeviceState.WorkState": "充电中",
         "WorkState": "充电中",
     },
+    "work_state_stopping": {
+        "DeviceWorkState.WorkState": "停止中",
+        "DeviceState.WorkState": "停止中",
+        "WorkState": "停止中",
+    },
+    "work_state_completed": {
+        "DeviceWorkState.WorkState": "已完成",
+        "DeviceState.WorkState": "已完成",
+        "WorkState": "已完成",
+    },
+    "work_state_paused": {
+        "DeviceWorkState.WorkState": "已暂停",
+        "DeviceState.WorkState": "已暂停",
+        "WorkState": "已暂停",
+    },
+    "work_state_fault": {
+        "DeviceWorkState.WorkState": "故障",
+        "DeviceState.WorkState": "故障",
+        "WorkState": "故障",
+    },
+    "work_state_maintenance": {
+        "DeviceWorkState.WorkState": "维护",
+        "DeviceState.WorkState": "维护",
+        "WorkState": "维护",
+    },
     "work_state_gun_inserted_not_activated": {
         "DeviceWorkState.WorkState": "待认证",
+        "DeviceState.WorkState": "待认证",
+        "WorkState": "待认证",
     },
     "work_state_gun_inserted_activated": {
         "DeviceWorkState.WorkState": "预约中",
+        "DeviceState.WorkState": "预约中",
+        "WorkState": "预约中",
+    },
+    "work_state_reduced_current_charging": {
+        "DeviceWorkState.WorkState": "降流充电中",
+        "DeviceState.WorkState": "降流充电中",
+        "WorkState": "降流充电中",
     },
     "gun_state_unplugged": {
         "DeviceWorkState.GunState": "未插枪",

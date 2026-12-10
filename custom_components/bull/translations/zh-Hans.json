@@ -71,9 +71,16 @@
     "device_automation": {
         "trigger_type": {
             "work_state_idle": "充电状态：待机",
+            "work_state_starting": "充电状态：启动中",
             "work_state_charging": "充电状态：充电中",
+            "work_state_stopping": "充电状态：停止中",
+            "work_state_completed": "充电状态：已完成",
+            "work_state_paused": "充电状态：已暂停",
+            "work_state_fault": "充电状态：故障",
+            "work_state_maintenance": "充电状态：维护",
             "work_state_gun_inserted_not_activated": "充电状态：待认证",
             "work_state_gun_inserted_activated": "充电状态：预约中",
+            "work_state_reduced_current_charging": "充电状态：降流充电中",
             "gun_state_unplugged": "插枪状态：未插枪",
             "gun_state_plugged": "插枪状态：已插枪"
         }
