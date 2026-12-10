@@ -27,7 +27,7 @@ from .const import DOMAIN
 
 TRIGGER_TYPES = {
     "work_state_idle": {
-        "DeviceWorkState.WorkState": "未工作",
+        "DeviceWorkState.WorkState": "待机",
         "DeviceState.WorkState": "待机",
         "WorkState": "待机",
     },
@@ -37,10 +37,10 @@ TRIGGER_TYPES = {
         "WorkState": "充电中",
     },
     "work_state_gun_inserted_not_activated": {
-        "DeviceWorkState.WorkState": "已插枪未激活",
+        "DeviceWorkState.WorkState": "待认证",
     },
     "work_state_gun_inserted_activated": {
-        "DeviceWorkState.WorkState": "已插枪已激活",
+        "DeviceWorkState.WorkState": "预约中",
     },
     "gun_state_unplugged": {
         "DeviceWorkState.GunState": "未插枪",
