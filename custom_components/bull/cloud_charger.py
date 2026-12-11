@@ -11,9 +11,7 @@ if TYPE_CHECKING:
     from .api import BullSwitch
 
 
-CHARGER_STATE_PROPERTY_GROUPS = (
-    (frozenset({258}), "DeviceWorkState"),
-)
+CHARGER_STATE_PROPERTY_GROUPS = ((frozenset({258}), "DeviceWorkState"),)
 DEFAULT_STATE_PROPERTY_PREFIX = "DeviceState"
 
 WORK_STATE_STARTING = 1
