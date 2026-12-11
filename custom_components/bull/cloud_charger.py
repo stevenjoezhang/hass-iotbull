@@ -11,8 +11,8 @@ if TYPE_CHECKING:
     from .api import BullSwitch
 
 
-WORK_STATE_IDENTIFIER = "DeviceState.WorkState"
-GUN_STATE_IDENTIFIER = "DeviceState.GunState"
+CHARGER_STATE_PROPERTY_GROUPS = ((frozenset({258}), "DeviceWorkState"),)
+DEFAULT_STATE_PROPERTY_PREFIX = "DeviceState"
 
 WORK_STATE_STARTING = 1
 WORK_STATE_CHARGING = 2
@@ -25,12 +25,31 @@ APP_STOP_CHARGE = "AppStopCharge"
 COMMAND_TIMEOUT = 10
 
 
+def _state_identifiers(product_id: int) -> tuple[str, str]:
+    prefix = next(
+        (
+            prefix
+            for product_ids, prefix in CHARGER_STATE_PROPERTY_GROUPS
+            if product_id in product_ids
+        ),
+        DEFAULT_STATE_PROPERTY_PREFIX,
+    )
+    return f"{prefix}.WorkState", f"{prefix}.GunState"
+
+
 class BullCloudServiceCharger:
-    """Control PID 193/195 using the same Thing Services as MosHome."""
+    """Control charging stations through MosHome Thing Services."""
 
     def __init__(self, device: BullSwitch) -> None:
         self._device = device
         self._command_lock = asyncio.Lock()
+        self._work_state_identifier, self._gun_state_identifier = _state_identifiers(
+            device.global_product_id
+        )
+
+    @property
+    def work_state_identifier(self) -> str:
+        return self._work_state_identifier
 
     @staticmethod
     def _as_int(value) -> int | None:
@@ -45,7 +64,9 @@ class BullCloudServiceCharger:
     @property
     def work_state(self) -> int | None:
         """Return the current App WorkState value, if available."""
-        return self._as_int(self._device.identifier_values.get(WORK_STATE_IDENTIFIER))
+        return self._as_int(
+            self._device.identifier_values.get(self._work_state_identifier)
+        )
 
     @property
     def is_charging(self) -> bool | None:
@@ -62,7 +83,7 @@ class BullCloudServiceCharger:
                 raise HomeAssistantError("充电桩当前离线")
 
             gun_state = self._as_int(
-                self._device.identifier_values.get(GUN_STATE_IDENTIFIER)
+                self._device.identifier_values.get(self._gun_state_identifier)
             )
             if gun_state == GUN_STATE_NOT_PLUGGED:
                 # MosHome refuses the control action before choosing start/stop.
@@ -78,7 +99,7 @@ class BullCloudServiceCharger:
                 return
 
             waiter = self._device.create_property_waiter(
-                WORK_STATE_IDENTIFIER, {expected_state, str(expected_state)}
+                self._work_state_identifier, {expected_state, str(expected_state)}
             )
             try:
                 # The official App supplies only the service identifier; there
@@ -93,4 +114,4 @@ class BullCloudServiceCharger:
                     f"{service} 已发送，但设备状态未在 {COMMAND_TIMEOUT} 秒内响应"
                 ) from err
             finally:
-                self._device.cancel_property_waiter(WORK_STATE_IDENTIFIER, waiter)
+                self._device.cancel_property_waiter(self._work_state_identifier, waiter)

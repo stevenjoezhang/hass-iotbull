@@ -209,29 +209,6 @@ async def async_setup_entry(
     bull_api = hass.data[DOMAIN][BULL_API_CLIENTS][config_entry.entry_id]
     entities = []
     sensor_specs = list(_iter_sensor_specs(SENSOR_MAPPING))
-    ble_value_keys = {
-        "WorkState",
-        "GunState",
-        "DeviceFaultCodeInfo",
-        "DeviceRealInfo.ChargingTime",
-        "DeviceRealInfo.ChargeVoltage",
-        "DeviceRealInfo.ChargeCurrent",
-        "DeviceRealInfo.ChargeActivePower",
-        "DeviceRealInfo.ChargeEnergyUsed",
-        "DeviceRealInfo.ChargeMBTemp",
-        "DeviceRealInfo.ChargeSlotTemp",
-        "DeviceRealInfo.ChargeGunTemp",
-    }
-    cloud_charger_value_keys = {
-        "DeviceState.WorkState",
-        "DeviceState.GunState",
-        "DeviceRealInfo.EnergyUsed",
-        "DeviceRealInfo.Current",
-        "DeviceRealInfo.Voltage",
-        "DeviceRealInfo.ActivePower",
-        "DeviceRealInfo.SlotTemp",
-        "DeviceRealInfo.MBTemp",
-    }
 
     for device in bull_api.device_list.values():
         if device.global_product_id in DIGITAL_DISPLAY_SOCKET_PRODUCT_ID:
@@ -258,8 +235,7 @@ async def async_setup_entry(
                     continue
                 if (
                     value_key in device.identifier_values
-                    or (device.ble_charger and value_key in ble_value_keys)
-                    or (device.cloud_charger and value_key in cloud_charger_value_keys)
+                    or device.global_product_id in meta.get("requiredDeviceIds", [])
                 ):
                     entities.append(
                         BullSensorEntity(device, entity_identifier, value_key, meta)

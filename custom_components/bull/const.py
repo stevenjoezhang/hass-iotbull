@@ -63,14 +63,13 @@ SWITCH_PRODUCT_ID = {
     279,
     296,
 }
-THING_SERVICE_CHARGER_PRODUCT_ID = {193, 195}
+THING_SERVICE_CHARGER_PRODUCT_ID = {193, 195, 258}
 CHARGER_PRODUCT_ID = {
     74,
     75,
     141,
     196,
     199,
-    258,
     274,
     275,
     309,
@@ -149,6 +148,7 @@ SENSOR_MAPPING = {
         "name": "故障信息",
         "unit": None,
         "class": None,
+        "requiredDeviceIds": [309],
     },
     "EnergyUsed": {
         "name": "充电量",
@@ -169,6 +169,7 @@ SENSOR_MAPPING = {
         "name": "充电状态",
         "unit": None,
         "class": None,
+        "requiredDeviceIds": [309],
         "value_map": {
             0: "待机",
             1: "启动中",
@@ -179,14 +180,15 @@ SENSOR_MAPPING = {
             6: "故障",
             7: "维护",
             8: "待认证",
-            9: "定时中",
-            10: "降额充电",
+            9: "预约中",
+            10: "降流充电中",
         },
     },
     "GunState": {
         "name": "插枪状态",
         "unit": None,
         "class": None,
+        "requiredDeviceIds": [309],
         "value_map": {0: "未插枪", 1: "已插枪"},
     },
     "DeviceRealInfo": {
@@ -194,41 +196,49 @@ SENSOR_MAPPING = {
             "name": "充电时长",
             "unit": UnitOfTime.SECONDS,
             "class": "duration",
+            "requiredDeviceIds": [309],
         },
         "ChargeVoltage": {
             "name": "实时电压",
             "unit": UnitOfElectricPotential.VOLT,
             "class": "voltage",
+            "requiredDeviceIds": [309],
         },
         "ChargeCurrent": {
             "name": "实时电流",
             "unit": UnitOfElectricCurrent.AMPERE,
             "class": "current",
+            "requiredDeviceIds": [309],
         },
         "ChargeActivePower": {
             "name": "实时功率",
             "unit": UnitOfPower.KILO_WATT,
             "class": "power",
+            "requiredDeviceIds": [309],
         },
         "ChargeEnergyUsed": {
             "name": "当前充电量",
             "unit": UnitOfEnergy.KILO_WATT_HOUR,
             "class": "energy",
+            "requiredDeviceIds": [309],
         },
         "ChargeMBTemp": {
             "name": "主板温度",
             "unit": UnitOfTemperature.CELSIUS,
             "class": "temperature",
+            "requiredDeviceIds": [309],
         },
         "ChargeSlotTemp": {
             "name": "插座温度",
             "unit": UnitOfTemperature.CELSIUS,
             "class": "temperature",
+            "requiredDeviceIds": [309],
         },
         "ChargeGunTemp": {
             "name": "枪头温度",
             "unit": UnitOfTemperature.CELSIUS,
             "class": "temperature",
+            "requiredDeviceIds": [309],
         },
         "EnergyUsed": {
             "name": "当前充电量",
@@ -272,10 +282,17 @@ SENSOR_MAPPING = {
             "unit": None,
             "class": None,
             "value_map": {
-                0: "未工作",
+                0: "待机",
+                1: "启动中",
                 2: "充电中",
-                8: "已插枪未激活",
-                9: "已插枪已激活",
+                3: "停止中",
+                4: "已完成",
+                5: "已暂停",
+                6: "故障",
+                7: "维护",
+                8: "待认证",
+                9: "预约中",
+                10: "降流充电中",
             },
         },
         "GunState": {

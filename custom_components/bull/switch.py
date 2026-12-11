@@ -80,7 +80,7 @@ class BullChargerEntity(BullSwitchEntity):
         super().__init__(device, identifier)
         device.register_entity(self, "ChargeSwitch")
         if device.cloud_charger:
-            device.register_entity(self, "DeviceState.WorkState")
+            device.register_entity(self, device.cloud_charger.work_state_identifier)
 
     @property
     def name(self) -> str:
