@@ -428,7 +428,7 @@ class BullBleCharger:
                             )
 
     async def async_set_charge_mode(self, mode: int) -> None:
-        """Set and confirm the PID 309 charging mode."""
+        """Set and confirm the BLE charging mode."""
         if mode not in (0, 1):
             raise ValueError(f"unsupported charging mode: {mode}")
 

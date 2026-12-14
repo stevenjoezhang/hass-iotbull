@@ -62,6 +62,11 @@ cp -r hass-iotbull/custom_components/bull ~/hass/custom_components
 
 目前已适配的公牛智能设备请参考 [DEVICES.md](DEVICES.md)。
 
-其中，7kW 交流充电桩（优享蓝牙款）D3-B32EB 设备支持通过蓝牙接入，兼容 ESPHome Bluetooth Proxy。如需通过 ESP32-C3、4G DTU 和 BLE 接入，请参阅独立项目 [hass-bull-d3-gateway](https://github.com/stevenjoezhang/hass-bull-d3-gateway)。
+以下两款 7kW 交流充电桩支持通过 Home Assistant 蓝牙适配器或 ESPHome Bluetooth Proxy 接入：
+
+- D3-B32EB（优享蓝牙款，PID 309）
+- D3-B32EA（元星蓝牙款，PID 312，待实机验证）
+
+D3-B32EB 用户如需通过 ESP32-C3、4G DTU 和 BLE 接入，请参阅独立项目 [hass-bull-d3-gateway](https://github.com/stevenjoezhang/hass-bull-d3-gateway)。
 
 [hacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=stevenjoezhang&repository=hass-iotbull&category=integration

@@ -103,7 +103,7 @@ SENSOR_KEYS = tuple(
 
 
 def _sensor_key_from_unique_id(unique_id: str) -> str | None:
-    """Resolve legacy nested and PID 309 flat sensor identifiers."""
+    """Resolve legacy nested and BLE charger flat sensor identifiers."""
     return next(
         (key for key in SENSOR_KEYS if unique_id.endswith(f".{key}")),
         None,

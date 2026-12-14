@@ -29,6 +29,7 @@ from .const import (
     LOGIN_AES_KEY,
     SWITCH_PRODUCT_ID,
     COVER_PRODUCT_ID,
+    BLE_CHARGER_PRODUCT_IDS,
     CHARGER_PRODUCT_ID,
     LIGHT_PRODUCT_ID,
     SENSOR_PRODUCT_ID,
@@ -689,7 +690,7 @@ class BullApi:
 
     @staticmethod
     def _ble_identity(info: dict) -> BleIdentity | None:
-        """Extract the D3 cloud identity; only PID 309 is supported locally."""
+        """Extract the cloud identity of a supported D3 BLE charger."""
         product = info.get("product") if isinstance(info.get("product"), dict) else {}
         pid = product.get("globalProductId", info.get("pid"))
         dn = info.get("deviceName", info.get("dn"))
@@ -697,7 +698,11 @@ class BullApi:
             pid = int(pid)
         except (TypeError, ValueError):
             return None
-        if pid != 309 or not isinstance(dn, str) or len(dn) != 12:
+        if (
+            pid not in BLE_CHARGER_PRODUCT_IDS
+            or not isinstance(dn, str)
+            or len(dn) != 12
+        ):
             return None
         return BleIdentity(pid, dn.upper())
 

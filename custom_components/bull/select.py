@@ -64,7 +64,7 @@ DIGITAL_DISPLAY_SOCKET_CUSTOM_MODES = {
 
 
 class BullChargerModeEntity(SelectEntity):
-    """PID 309 charging-mode control."""
+    """BLE charger mode control."""
 
     _attr_should_poll = False
     _attr_translation_key = "charge_mode"

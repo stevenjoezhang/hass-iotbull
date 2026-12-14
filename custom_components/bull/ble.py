@@ -1,4 +1,4 @@
-"""Local FEB3 BLE transport for the Bull D3-B32EB charger.
+"""Local FEB3 BLE transport for Bull D3 BLE chargers.
 
 The protocol session deliberately accepts an already-connected ``BleakClient``
 created from Home Assistant's preferred Bluetooth route.  It never starts its
@@ -126,7 +126,7 @@ class _Reassembler:
 
 
 class BullBleSession:
-    """Protocol state for one externally connected D3-B32EB BLE client."""
+    """Protocol state for one externally connected D3 BLE client."""
 
     def __init__(
         self,
